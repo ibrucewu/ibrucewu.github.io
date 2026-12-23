@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BW (Bruce) · 产品与 UI/UX 设计师</title>
+<meta name="description" content="BW (Bruce)，产品与 UI/UX 设计师。专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。《Figma + Framer：打造更好的交互设计》作者，ATLAS 全球行情看板作者。">
+<link rel="canonical" href="https://ibrucewu.github.io/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="BW (Bruce)">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="BW (Bruce) · 产品与 UI/UX 设计师">
+<meta property="og:description" content="专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。">
+<meta property="og:url" content="https://ibrucewu.github.io/">
+<meta property="og:image" content="https://ibrucewu.github.io/daily-market-dashboard/bull-day-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BW (Bruce) · 产品与 UI/UX 设计师">
+<meta name="twitter:description" content="专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。">
+<meta name="twitter:image" content="https://ibrucewu.github.io/daily-market-dashboard/bull-day-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "BW",
+  "alternateName": "Bruce",
+  "url": "https://ibrucewu.github.io/",
+  "jobTitle": "产品与 UI/UX 设计师",
+  "description": "专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。",
+  "knowsAbout": ["交易体验", "设计系统", "UI/UX 设计", "Figma"],
+  "sameAs": [
+    "https://www.figma.com/@bruce",
+    "https://github.com/ibrucewu"
+  ]
+}
+</script>
+<script>
+  // Apply saved theme before first paint to avoid a flash.
+  try {
+    var saved = localStorage.getItem("bw-theme");
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #f6f6f8;
+    --text: #1d1d1f;
+    --secondary: #6e6e73;
+    --line: #e3e3e8;
+    --accent: #0071e3;
+    --chip-bg: #f2f2f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --text: #f5f5f7;
+      --secondary: #aeaeb2;
+      --line: #2b2b2e;
+      --accent: #2997ff;
+      --chip-bg: #2c2c2e;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --text: #f5f5f7;
+    --secondary: #aeaeb2;
+    --line: #2b2b2e;
+    --accent: #2997ff;
+    --chip-bg: #2c2c2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+      "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px calc(48px + env(safe-area-inset-bottom));
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(20px + env(safe-area-inset-top)) 0 8px;
+  }
+  .brand { font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+  .brand span { color: var(--secondary); font-weight: 400; }
+  .theme-toggle {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--secondary);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .theme-toggle:active { opacity: .6; }
+
+  .hero { padding: 72px 0 8px; }
+  .hero h1 {
+    font-size: clamp(44px, 9vw, 64px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .hero .role {
+    margin-top: 14px;
+    font-size: clamp(20px, 4.5vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .hero .intro {
+    margin-top: 20px;
+    max-width: 34em;
+    color: var(--secondary);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+    list-style: none;
+  }
+  .chips li {
+    background: var(--chip-bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1;
+    padding: 9px 14px;
+    border-radius: 999px;
+  }
+
+  section { margin-top: 72px; }
+  section > h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    color: var(--secondary);
+    margin-bottom: 16px;
+  }
+
+  .rows {
+    background: var(--surface);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    position: relative;
+  }
+  .row + .row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 22px;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  a.row:active { opacity: .6; }
+  .row .main { flex: 1; min-width: 0; }
+  .row .title { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .row .desc { margin-top: 3px; font-size: 15px; color: var(--secondary); }
+  .row .meta {
+    flex: none;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  .row .chev {
+    flex: none;
+    color: var(--secondary);
+    font-size: 18px;
+    line-height: 1;
+  }
+  @media (hover: hover) {
+    a.row:hover .title { color: var(--accent); }
+  }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--secondary);
+  }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 560px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    .hero { padding-top: 48px; }
+    section { margin-top: 56px; }
+    .row { padding: 18px 20px; }
+    .row + .row::before { left: 20px; }
+    .row .meta { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">BW <span>· Bruce</span></div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色 / 浅色外观">外观</button>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>BW</h1>
+      <p class="role">产品与 UI/UX 设计师</p>
+      <p class="intro">专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。曾做过交易平台和事件市场相关设计，覆盖 Web、App 与后台，关注复杂状态下的信息层级与操作反馈。</p>
+      <ul class="chips">
+        <li>交易体验</li>
+        <li>设计系统</li>
+        <li>Figma → 实现</li>
+        <li>跨端适配</li>
+      </ul>
+    </div>
+
+    <section aria-labelledby="work-title">
+      <h2 id="work-title">作品与项目</h2>
+      <div class="rows">
+        <a class="row" href="https://ibrucewu.github.io/daily-market-dashboard/">
+          <div class="main">
+            <div class="title">ATLAS · 全球行情看板</div>
+            <div class="desc">快速看清今天变了什么、不同市场怎么联动、下一步看什么。</div>
+          </div>
+          <span class="meta">个人项目</span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <div class="row">
+          <div class="main">
+            <div class="title">《Figma + Framer：打造更好的交互设计》</div>
+            <div class="desc">把设计工具与交互实现连起来的方法与实践。</div>
+          </div>
+          <span class="meta">书</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="links-title">
+      <h2 id="links-title">链接</h2>
+      <div class="rows">
+        <a class="row" href="https://www.figma.com/@bruce">
+          <div class="main">
+            <div class="title">Figma</div>
+            <div class="desc">figma.com/@bruce</div>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="row" href="https://github.com/ibrucewu">
+          <div class="main">
+            <div class="title">GitHub</div>
+            <div class="desc">github.com/ibrucewu</div>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+        <a class="row" href="https://ibrucewu.github.io/daily-market-dashboard/">
+          <div class="main">
+            <div class="title">ATLAS</div>
+            <div class="desc">ibrucewu.github.io/daily-market-dashboard</div>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> BW (Bruce)</span>
+    <span>产品与 UI/UX 设计</span>
+  </footer>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var toggle = document.getElementById("themeToggle");
+  function currentTheme() {
+    var set = document.documentElement.dataset.theme;
+    if (set === "light" || set === "dark") return set;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  toggle.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("bw-theme", next); } catch (e) {}
+  });
+</script>
+</body>
+</html>
