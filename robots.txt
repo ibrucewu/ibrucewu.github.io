@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /daily-market-dashboard/bsc/
+
+Sitemap: https://ibrucewu.github.io/daily-market-dashboard/sitemap.xml
