@@ -7,328 +7,162 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BW (Bruce) · 产品与 UI/UX 设计师</title>
-<meta name="description" content="BW (Bruce)，产品与 UI/UX 设计师。专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。《Figma + Framer：打造更好的交互设计》作者，Metrabrief 全球行情看板作者。">
+<title>BW (Bruce) · 用 AI 将想法转化为真实产品</title>
+<meta name="description" content="BW (Bruce)，产品与 UI/UX 设计师。用 AI 将想法转化为真实产品：AI 产品构建、设计、设计到代码与 AI 运营。Metrabrief 由 BW 与 AI 协作开发运营。《Figma + Framer：打造更好的交互设计》作者。">
 <link rel="canonical" href="https://ibrucewu.github.io/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="BW (Bruce)">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="BW (Bruce) · 产品与 UI/UX 设计师">
-<meta property="og:description" content="专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。">
+<meta property="og:title" content="BW (Bruce) · 用 AI 将想法转化为真实产品">
+<meta property="og:description" content="AI 产品构建、设计、设计到代码与 AI 运营。Metrabrief 由 BW 与 AI 协作开发运营。">
 <meta property="og:url" content="https://ibrucewu.github.io/">
 <meta property="og:image" content="https://metrabrief.com/bull-day-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="BW (Bruce) · 产品与 UI/UX 设计师">
-<meta name="twitter:description" content="专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。">
+<meta name="twitter:title" content="BW (Bruce) · 用 AI 将想法转化为真实产品">
+<meta name="twitter:description" content="AI 产品构建、设计、设计到代码与 AI 运营。">
 <meta name="twitter:image" content="https://metrabrief.com/bull-day-512.png">
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "BW",
-  "alternateName": "Bruce",
-  "url": "https://ibrucewu.github.io/",
-  "jobTitle": "产品与 UI/UX 设计师",
-  "description": "专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。",
-  "knowsAbout": ["交易体验", "设计系统", "UI/UX 设计", "Figma"],
-  "sameAs": [
-    "https://www.figma.com/@bruce",
-    "https://github.com/ibrucewu"
-  ]
-}
+{"@context":"https://schema.org","@type":"Person","name":"BW","alternateName":"Bruce","url":"https://ibrucewu.github.io/","jobTitle":"产品与 UI/UX 设计师","description":"用 AI 将想法转化为真实产品：AI 产品构建、设计、设计到代码与 AI 运营。","knowsAbout":["AI 产品构建","产品设计","UI/UX 设计","设计系统","设计到代码","AI 运营","交易体验"],"sameAs":["https://www.figma.com/@bruce","https://github.com/ibrucewu","https://x.com/iBruceWu"]}
 </script>
-<script>
-  // Apply saved theme before first paint to avoid a flash.
-  try {
-    var saved = localStorage.getItem("bw-theme");
-    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-  } catch (e) {}
-</script>
+<script>try{var s=localStorage.getItem("bw-theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}</script>
 <style>
-  :root {
-    color-scheme: light;
-    --bg: #ffffff;
-    --surface: #f6f6f8;
-    --text: #1d1d1f;
-    --secondary: #6e6e73;
-    --line: #e3e3e8;
-    --accent: #0071e3;
-    --chip-bg: #f2f2f7;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg: #000000;
-      --surface: #1c1c1e;
-      --text: #f5f5f7;
-      --secondary: #aeaeb2;
-      --line: #2b2b2e;
-      --accent: #2997ff;
-      --chip-bg: #2c2c2e;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --text: #f5f5f7;
-    --secondary: #aeaeb2;
-    --line: #2b2b2e;
-    --accent: #2997ff;
-    --chip-bg: #2c2c2e;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
-      "Helvetica Neue", "Microsoft YaHei", sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
-  a { color: inherit; text-decoration: none; }
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 6px;
-  }
-
-  .wrap {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 24px calc(48px + env(safe-area-inset-bottom));
-  }
-
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: calc(20px + env(safe-area-inset-top)) 0 8px;
-  }
-  .brand { font-size: 15px; font-weight: 600; letter-spacing: .01em; }
-  .brand span { color: var(--secondary); font-weight: 400; }
-  .theme-toggle {
-    appearance: none;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--secondary);
-    font: inherit;
-    font-size: 13px;
-    line-height: 1;
-    padding: 8px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .theme-toggle:active { opacity: .6; }
-
-  .hero { padding: 72px 0 8px; }
-  .hero h1 {
-    font-size: clamp(44px, 9vw, 64px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .hero .role {
-    margin-top: 14px;
-    font-size: clamp(20px, 4.5vw, 26px);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .hero .intro {
-    margin-top: 20px;
-    max-width: 34em;
-    color: var(--secondary);
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 32px;
-    list-style: none;
-  }
-  .chips li {
-    background: var(--chip-bg);
-    color: var(--text);
-    font-size: 14px;
-    line-height: 1;
-    padding: 9px 14px;
-    border-radius: 999px;
-  }
-
-  section { margin-top: 72px; }
-  section > h2 {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .08em;
-    color: var(--secondary);
-    margin-bottom: 16px;
-  }
-
-  .rows {
-    background: var(--surface);
-    border-radius: 20px;
-    overflow: hidden;
-  }
-  .row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 20px 22px;
-    position: relative;
-  }
-  .row + .row::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 22px;
-    right: 0;
-    height: 1px;
-    background: var(--line);
-  }
-  a.row:active { opacity: .6; }
-  .row .main { flex: 1; min-width: 0; }
-  .row .title { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-  .row .desc { margin-top: 3px; font-size: 15px; color: var(--secondary); }
-  .row .meta {
-    flex: none;
-    font-size: 13px;
-    color: var(--secondary);
-  }
-  .row .chev {
-    flex: none;
-    color: var(--secondary);
-    font-size: 18px;
-    line-height: 1;
-  }
-  @media (hover: hover) {
-    a.row:hover .title { color: var(--accent); }
-  }
-
-  footer {
-    margin-top: 80px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    justify-content: space-between;
-    font-size: 13px;
-    color: var(--secondary);
-  }
-  footer a:hover { color: var(--accent); }
-
-  @media (max-width: 560px) {
-    .wrap { padding-left: 20px; padding-right: 20px; }
-    .hero { padding-top: 48px; }
-    section { margin-top: 56px; }
-    .row { padding: 18px 20px; }
-    .row + .row::before { left: 20px; }
-    .row .meta { display: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
+:root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--muted:#666;--line:#0a0a0a;--hair:#ddd;--inv-bg:#0a0a0a;--inv-ink:#fff;--inv-muted:#b8b8b8;--inv-hair:#333}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--ink:#f5f5f5;--muted:#a3a3a3;--line:#f5f5f5;--hair:#2b2b2b;--inv-bg:#f5f5f5;--inv-ink:#0a0a0a;--inv-muted:#555;--inv-hair:#d8d8d8}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--ink:#f5f5f5;--muted:#a3a3a3;--line:#f5f5f5;--hair:#2b2b2b;--inv-bg:#f5f5f5;--inv-ink:#0a0a0a;--inv-muted:#555;--inv-hair:#d8d8d8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+::selection{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px calc(56px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:calc(22px + env(safe-area-inset-top)) 0 18px;border-bottom:2px solid var(--line)}
+.brand{font-size:17px;font-weight:700;letter-spacing:-.01em}.brand span{color:var(--muted);font-weight:400}
+nav{display:flex;align-items:center;gap:26px;font-size:14px}nav a{color:var(--muted)}nav a:hover{color:var(--ink)}
+.theme-toggle{appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:1;padding:8px 13px;border-radius:999px;cursor:pointer}
+.theme-toggle:active{opacity:.55}
+.hero{padding:96px 0 88px;border-bottom:1px solid var(--hair)}
+.eyebrow{display:flex;justify-content:space-between;gap:24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:42px}
+.hero h1{font-size:clamp(52px,8.6vw,104px);font-weight:700;letter-spacing:-.035em;line-height:1.04;max-width:9.5em}
+.hero .en{margin-top:30px;font-size:clamp(19px,2.6vw,28px);font-weight:500;letter-spacing:-.015em;color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;margin-top:64px;align-items:end}
+.hero .intro{font-size:19px;line-height:1.75;max-width:36em}.hero .intro strong{font-weight:650}
+.hero-meta{font-size:14px;color:var(--muted);line-height:1.9}.hero-meta b{color:var(--ink);font-weight:600}
+section{padding:80px 0;border-bottom:1px solid var(--hair)}
+.section-head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;margin-bottom:48px;align-items:baseline}
+.section-head .no{font-size:14px;color:var(--muted);letter-spacing:.1em}
+.section-head h2{font-size:clamp(32px,4.6vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.12}
+.section-head .sub{margin-top:10px;color:var(--muted);font-size:16px}
+.about-grid{display:grid;grid-template-columns:72px minmax(0,1.2fr) minmax(0,.8fr);gap:24px}
+.about-grid .lead{font-size:clamp(21px,2.8vw,28px);line-height:1.55;letter-spacing:-.015em;font-weight:550}
+.about-grid .body{color:var(--muted);font-size:16px;line-height:1.85}.about-grid .body p+p{margin-top:18px}
+.capabilities{border-top:2px solid var(--line)}
+.capability{display:grid;grid-template-columns:72px minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:34px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.capability .no{font-size:14px;color:var(--muted)}
+.capability h3{font-size:clamp(24px,3.2vw,36px);font-weight:650;letter-spacing:-.025em;line-height:1.2}
+.capability h3 span{display:block;margin-top:6px;font-size:14px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.capability p{color:var(--muted);font-size:16px;line-height:1.85;max-width:34em}
+.feature{background:var(--inv-bg);color:var(--inv-ink);margin:80px calc(50% - 50vw) 0;padding:88px max(32px,calc(50vw - 528px));border-bottom:none}
+.feature .section-head .no,.feature .section-head .sub{color:var(--inv-muted)}
+.feature-name{font-size:clamp(56px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.feature-slogan{margin-top:22px;font-size:clamp(21px,3vw,30px);font-weight:550;letter-spacing:-.015em}
+.feature-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;margin-top:56px;padding-top:36px;border-top:1px solid var(--inv-hair);align-items:start}
+.feature-grid p{color:var(--inv-muted);font-size:17px;line-height:1.85;max-width:36em}
+.feature-grid p strong{color:var(--inv-ink);font-weight:600}
+.feature-link{display:inline-flex;align-items:center;gap:12px;justify-self:end;border:1px solid var(--inv-ink);border-radius:999px;padding:14px 22px;font-size:16px;font-weight:600;white-space:nowrap}
+.feature-link:hover{background:var(--inv-ink);color:var(--inv-bg)}.feature-link:active{opacity:.65}
+.links{border-top:2px solid var(--line)}
+.link-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto 24px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--hair)}
+.link-row .no{font-size:14px;color:var(--muted)}
+.link-row .title{display:block;font-size:clamp(20px,2.8vw,28px);font-weight:620;letter-spacing:-.02em;line-height:1.35}
+.link-row .desc{display:block;margin-top:4px;color:var(--muted);font-size:15px;line-height:1.6}
+.link-row .meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.link-row .arrow{font-size:22px;line-height:1;text-align:right;transition:transform .18s ease}
+a.link-row:hover .arrow{transform:translate(3px,-3px)}a.link-row:active{opacity:.55}
+footer{padding-top:32px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:14px;color:var(--muted)}
+footer a:hover{color:var(--ink)}
+@media(max-width:720px){
+.wrap{padding-left:20px;padding-right:20px}nav a{display:none}
+.hero{padding:64px 0}.eyebrow{margin-bottom:34px}.eyebrow span:last-child{display:none}
+.hero h1{font-size:clamp(46px,13.5vw,64px)}
+.hero-grid{grid-template-columns:1fr;gap:30px;margin-top:44px}
+section{padding:60px 0}
+.section-head{grid-template-columns:40px minmax(0,1fr);gap:14px;margin-bottom:36px}
+.about-grid{grid-template-columns:1fr;gap:24px}.about-grid>span{display:none}
+.capability{grid-template-columns:40px minmax(0,1fr);gap:14px;padding:28px 0}.capability p{grid-column:2}
+.feature{margin-top:60px;padding:64px 20px}
+.feature-grid{grid-template-columns:1fr;gap:32px;margin-top:42px}.feature-link{justify-self:start}
+.link-row{grid-template-columns:40px minmax(0,1fr) 24px;gap:14px;padding:24px 0}.link-row .meta{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="brand">BW <span>· Bruce</span></div>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色 / 浅色外观">外观</button>
-  </header>
-
-  <main>
-    <div class="hero">
-      <h1>BW</h1>
-      <p class="role">产品与 UI/UX 设计师</p>
-      <p class="intro">专注交易体验、设计系统，以及把 Figma 设计落实到可用产品。曾做过交易平台和事件市场相关设计，覆盖 Web、App 与后台，关注复杂状态下的信息层级与操作反馈。</p>
-      <ul class="chips">
-        <li>交易体验</li>
-        <li>设计系统</li>
-        <li>Figma → 实现</li>
-        <li>跨端适配</li>
-      </ul>
-    </div>
-
-    <section aria-labelledby="work-title">
-      <h2 id="work-title">作品与项目</h2>
-      <div class="rows">
-        <a class="row" href="https://metrabrief.com/">
-          <div class="main">
-            <div class="title">Metrabrief · 全球行情看板</div>
-            <div class="desc">快速看清今天变了什么、不同市场怎么联动、下一步看什么。</div>
-          </div>
-          <span class="meta">个人项目</span>
-          <span class="chev" aria-hidden="true">›</span>
-        </a>
-        <a class="row" href="https://www.ptpress.com.cn/publishing/book/c1fe2f4a-7024-49a8-ae62-0187fafc3b2a">
-          <div class="main">
-            <div class="title">《Figma + Framer：打造更好的交互设计》</div>
-            <div class="desc">人民邮电出版社 · 把设计工具与交互实现连起来的方法与实践。</div>
-          </div>
-          <span class="meta">书</span>
-          <span class="chev" aria-hidden="true">›</span>
-        </a>
-      </div>
-    </section>
-
-    <section aria-labelledby="links-title">
-      <h2 id="links-title">链接</h2>
-      <div class="rows">
-        <a class="row" href="https://www.figma.com/@bruce">
-          <div class="main">
-            <div class="title">Figma</div>
-            <div class="desc">figma.com/@bruce</div>
-          </div>
-          <span class="chev" aria-hidden="true">›</span>
-        </a>
-        <a class="row" href="https://github.com/ibrucewu">
-          <div class="main">
-            <div class="title">GitHub</div>
-            <div class="desc">github.com/ibrucewu</div>
-          </div>
-          <span class="chev" aria-hidden="true">›</span>
-        </a>
-        <a class="row" href="https://metrabrief.com/">
-          <div class="main">
-            <div class="title">Metrabrief</div>
-            <div class="desc">metrabrief.com</div>
-          </div>
-          <span class="chev" aria-hidden="true">›</span>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>© <span id="year">2026</span> BW (Bruce)</span>
-    <span>产品与 UI/UX 设计</span>
-  </footer>
+<header>
+<a class="brand" href="/">BW <span>· Bruce</span></a>
+<nav aria-label="页面导航"><a href="#about">关于</a><a href="#capabilities">能力</a><a href="#metrabrief">Metrabrief</a><a href="#links">链接</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色 / 浅色外观">外观</button></nav>
+</header>
+<main>
+<div class="hero">
+<div class="eyebrow"><span>BW · Bruce</span><span>Product / Design / AI</span></div>
+<h1>用 AI 将想法转化为真实产品</h1>
+<p class="en">From Ideas to Real Products with AI</p>
+<div class="hero-grid">
+<p class="intro">我是 <strong>BW</strong>，产品与 UI/UX 设计师。现在，我把设计经验与 AI 协作结合起来，独立完成从产品定义、界面设计、开发实现到运营增长的完整闭环。</p>
+<p class="hero-meta"><b>专注</b>　交易体验 · 设计系统 · AI 产品<br><b>方法</b>　先层级与可读性，后装饰<br><b>原则</b>　做出来，上线，再用真实反馈迭代</p>
+</div>
 </div>
 
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
+<section id="about" aria-labelledby="about-title">
+<div class="section-head"><span class="no">01</span><div><h2 id="about-title">关于 BW</h2><p class="sub">About</p></div></div>
+<div class="about-grid"><span aria-hidden="true"></span>
+<p class="lead">曾做过交易平台和事件市场相关设计，覆盖 Web、App 与后台；关注复杂状态下的信息层级、操作反馈与跨端一致性。</p>
+<div class="body">
+<p>我的工作方式是先拆需求、定规则与状态，再进入设计与实现。界面已画、开发已做、实际已验是三回事——每一件产品，都要走到真实用户面前才算完成。</p>
+<p>AI 改变了这条链路的速度：研究、方案、代码、内容与运营可以由我与 AI 协作连续推进，而判断、取舍与验收始终由我负责。</p>
+</div></div>
+</section>
 
-  var toggle = document.getElementById("themeToggle");
-  function currentTheme() {
-    var set = document.documentElement.dataset.theme;
-    if (set === "light" || set === "dark") return set;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-  toggle.addEventListener("click", function () {
-    var next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("bw-theme", next); } catch (e) {}
-  });
+<section id="capabilities" aria-labelledby="capabilities-title">
+<div class="section-head"><span class="no">02</span><div><h2 id="capabilities-title">核心能力</h2><p class="sub">Capabilities</p></div></div>
+<div class="capabilities">
+<article class="capability"><span class="no">2.1</span><h3>AI 产品构建<span>AI Product Building</span></h3><p>从需求定义、规则与状态拆解，到方案验证、上线与持续迭代。把一个想法拆成可执行、可验收的步骤，再与 AI 一起把它做成真实产品。</p></article>
+<article class="capability"><span class="no">2.2</span><h3>设计<span>Product &amp; UI/UX Design</span></h3><p>产品与 UI/UX 设计，专注交易体验与设计系统。先保证信息层级、可读性和操作反馈，再谈装饰；克制、有留白、重点明确。</p></article>
+<article class="capability"><span class="no">2.3</span><h3>设计到代码<span>Design to Code</span></h3><p>从 Figma 设计、组件与变量规范，到代码实现、部署上线与真机验收。设计稿不是终点，能被用户打开、能稳定运行才是。</p></article>
+<article class="capability"><span class="no">2.4</span><h3>AI 运营<span>AI Operations</span></h3><p>与 AI 协作完成内容生产、多平台分发、用户互动与数据复盘，让运营反馈直接变成下一轮产品需求，形成增长闭环。</p></article>
+</div>
+</section>
+
+<section class="feature" id="metrabrief" aria-labelledby="metrabrief-title">
+<div class="section-head"><span class="no">03</span><div><h2 id="metrabrief-title">代表产品</h2><p class="sub">Featured Product</p></div></div>
+<p class="feature-name">Metrabrief</p>
+<p class="feature-slogan">一份简报，读懂全球市场。</p>
+<div class="feature-grid">
+<p><strong>Metrabrief 是由 BW 与 AI 协作开发和运营的全球行情信息产品</strong>，覆盖产品规划、设计、开发、内容生产及持续迭代。每天多期中英双语简报，快速看清今天变了什么、市场怎么联动、下一步看什么。</p>
+<a class="feature-link" href="https://metrabrief.com">访问 metrabrief.com <span aria-hidden="true">↗</span></a>
+</div>
+</section>
+
+<section id="links" aria-labelledby="links-title">
+<div class="section-head"><span class="no">04</span><div><h2 id="links-title">书与链接</h2><p class="sub">Book &amp; Links</p></div></div>
+<div class="links">
+<a class="link-row" href="https://www.ptpress.com.cn/publishing/book/c1fe2f4a-7024-49a8-ae62-0187fafc3b2a"><span class="no">4.1</span><span><span class="title">《Figma + Framer：打造更好的交互设计》</span><span class="desc">人民邮电出版社 · 把设计工具与交互实现连起来的方法与实践。</span></span><span class="meta">Book</span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="link-row" href="https://www.figma.com/@bruce"><span class="no">4.2</span><span><span class="title">Figma</span><span class="desc">figma.com/@bruce</span></span><span class="meta">Design</span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="link-row" href="https://github.com/ibrucewu"><span class="no">4.3</span><span><span class="title">GitHub</span><span class="desc">github.com/ibrucewu</span></span><span class="meta">Code</span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="link-row" href="https://x.com/iBruceWu"><span class="no">4.4</span><span><span class="title">X</span><span class="desc">x.com/iBruceWu</span></span><span class="meta">Social</span><span class="arrow" aria-hidden="true">↗</span></a>
+</div>
+</section>
+</main>
+<footer><span>© <span id="year">2026</span> BW (Bruce)</span><span>用 AI 将想法转化为真实产品</span></footer>
+</div>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+var toggle=document.getElementById("themeToggle");
+function currentTheme(){var set=document.documentElement.dataset.theme;if(set==="light"||set==="dark")return set;return window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+toggle.addEventListener("click",function(){var next=currentTheme()==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("bw-theme",next);}catch(e){}});
 </script>
 </body>
 </html>
