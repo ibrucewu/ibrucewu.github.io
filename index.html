@@ -28,96 +28,139 @@
 </script>
 <script>try{var s=localStorage.getItem("bw-theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}</script>
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--muted:#666;--line:#0a0a0a;--hair:#ddd;--inv-bg:#0a0a0a;--inv-ink:#fff;--inv-muted:#b8b8b8;--inv-hair:#333}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--ink:#f5f5f5;--muted:#a3a3a3;--line:#f5f5f5;--hair:#2b2b2b;--inv-bg:#f5f5f5;--inv-ink:#0a0a0a;--inv-muted:#555;--inv-hair:#d8d8d8}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--ink:#f5f5f5;--muted:#a3a3a3;--line:#f5f5f5;--hair:#2b2b2b;--inv-bg:#f5f5f5;--inv-ink:#0a0a0a;--inv-muted:#555;--inv-hair:#d8d8d8}
+:root{color-scheme:light;--bg:#f6f8fa;--panel:#fff;--ink:#1f2328;--muted:#59636e;--hair:#d1d9e0;--blue:#0969da;--soft:#ddf4ff;--green:#1a7f37;--topbar:#25292e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9198a1;--hair:#30363d;--blue:#4493f8;--soft:#0c2d6b;--green:#3fb950;--topbar:#010409}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9198a1;--hair:#30363d;--blue:#4493f8;--soft:#0c2d6b;--green:#3fb950;--topbar:#010409}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-::selection{background:var(--ink);color:var(--bg)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px calc(56px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:calc(12px + env(safe-area-inset-top)) 0 10px;border-bottom:2px solid var(--line)}
-.brand{font-size:17px;font-weight:700;letter-spacing:-.01em}.brand span{color:var(--muted);font-weight:400}
-nav{display:flex;align-items:center;gap:26px;font-size:14px}nav a{color:var(--muted)}nav a:hover{color:var(--ink)}
-.theme-toggle{appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:1;padding:8px 13px;border-radius:999px;cursor:pointer}
-.theme-toggle:active{opacity:.55}
-.hero{padding:44px 0 72px;border-bottom:1px solid var(--hair)}
-.eyebrow{display:flex;justify-content:space-between;gap:24px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
-.hero h1{font-size:clamp(52px,8.6vw,104px);font-weight:700;letter-spacing:-.035em;line-height:1.04;max-width:9.5em}
-.hero .en{margin-top:30px;font-size:clamp(19px,2.6vw,28px);font-weight:500;letter-spacing:-.015em;color:var(--muted)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;margin-top:64px;align-items:end}
-.hero .intro{font-size:19px;line-height:1.75;max-width:36em}.hero .intro strong{font-weight:650}
-.hero-meta{font-size:14px;color:var(--muted);line-height:1.9}.hero-meta b{color:var(--ink);font-weight:600}
-section{padding:80px 0;border-bottom:1px solid var(--hair)}
-.section-head{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;margin-bottom:48px;align-items:baseline}
-.section-head .no{font-size:14px;color:var(--muted);letter-spacing:.1em}
-.section-head h2{font-size:clamp(32px,4.6vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.12}
-.section-head .sub{margin-top:10px;color:var(--muted);font-size:16px}
-.about-grid{display:grid;grid-template-columns:72px minmax(0,1.2fr) minmax(0,.8fr);gap:24px}
-.about-grid .lead{font-size:clamp(21px,2.8vw,28px);line-height:1.55;letter-spacing:-.015em;font-weight:550}
-.about-grid .body{color:var(--muted);font-size:16px;line-height:1.85}.about-grid .body p+p{margin-top:18px}
-.capabilities{border-top:2px solid var(--line)}
-.capability{display:grid;grid-template-columns:72px minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:34px 0;border-bottom:1px solid var(--hair);align-items:baseline}
-.capability .no{font-size:14px;color:var(--muted)}
-.capability h3{font-size:clamp(24px,3.2vw,36px);font-weight:650;letter-spacing:-.025em;line-height:1.2}
-.capability h3 span{display:block;margin-top:6px;font-size:14px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.capability p{color:var(--muted);font-size:16px;line-height:1.85;max-width:34em}
-.feature{background:var(--inv-bg);color:var(--inv-ink);margin:80px calc(50% - 50vw) 0;padding:88px max(32px,calc(50vw - 528px));border-bottom:none}
-.feature .section-head .no,.feature .section-head .sub{color:var(--inv-muted)}
-.feature-name{font-size:clamp(56px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1}
-.feature-slogan{margin-top:22px;font-size:clamp(21px,3vw,30px);font-weight:550;letter-spacing:-.015em}
-.feature-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;margin-top:56px;padding-top:36px;border-top:1px solid var(--inv-hair);align-items:start}
-.feature-grid p{color:var(--inv-muted);font-size:17px;line-height:1.85;max-width:36em}
-.feature-grid p strong{color:var(--inv-ink);font-weight:600}
-.feature-link{display:inline-flex;align-items:center;gap:12px;justify-self:end;border:1px solid var(--inv-ink);border-radius:999px;padding:14px 22px;font-size:16px;font-weight:600;white-space:nowrap}
-.feature-link:hover{background:var(--inv-ink);color:var(--inv-bg)}.feature-link:active{opacity:.65}
-.links{border-top:2px solid var(--line)}
-.link-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto 24px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--hair)}
-.link-row .no{font-size:14px;color:var(--muted)}
-.link-row .title{display:block;font-size:clamp(20px,2.8vw,28px);font-weight:620;letter-spacing:-.02em;line-height:1.35}
-.link-row .desc{display:block;margin-top:4px;color:var(--muted);font-size:15px;line-height:1.6}
-.link-row .meta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.link-row .arrow{font-size:22px;line-height:1;text-align:right;transition:transform .18s ease}
-a.link-row:hover .arrow{transform:translate(3px,-3px)}a.link-row:active{opacity:.55}
-.contact-grid{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:24px;align-items:start}
-.contact-copy .lead{color:var(--ink);font-size:clamp(21px,2.8vw,28px);line-height:1.55;letter-spacing:-.015em;font-weight:550;max-width:18em}
-.contact-copy p{margin-top:18px;color:var(--muted);font-size:16px;line-height:1.85;max-width:32em}
-.wechat-card{background:#fff;color:#0a0a0a;border:1px solid var(--hair);border-radius:24px;padding:28px;width:308px;text-align:center}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+::selection{background:var(--soft);color:var(--ink)}
+.site-header{background:var(--topbar);color:#fff}
+.header-inner{max-width:1280px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:600}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff80;border-radius:50%;font-size:13px;font-weight:700}
+.theme-toggle{appearance:none;border:1px solid #ffffff70;background:transparent;color:#fff;font:inherit;font-size:13px;line-height:1;padding:8px 12px;border-radius:6px;cursor:pointer}
+.theme-toggle:hover{background:#ffffff1a}
+.wrap{max-width:1280px;margin:0 auto;padding:32px 32px calc(56px + env(safe-area-inset-bottom))}
+.profile-layout{display:grid;grid-template-columns:296px minmax(0,1fr);gap:32px;align-items:start}
+.profile-sidebar{padding-top:8px}
+.avatar{width:100%;aspect-ratio:1;border:1px solid var(--hair);border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#dbeafe,#e0f2fe 48%,#dcfce7);color:#0969da;font-size:clamp(64px,9vw,112px);font-weight:650;letter-spacing:-.08em}
+:root[data-theme="dark"] .avatar{background:linear-gradient(145deg,#1f3a5f,#18344a 48%,#1d3b2a);color:#a5d6ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .avatar{background:linear-gradient(145deg,#1f3a5f,#18344a 48%,#1d3b2a);color:#a5d6ff}}
+.profile-sidebar h1{margin-top:16px;font-size:26px;line-height:1.25;letter-spacing:-.025em}
+.handle{font-size:20px;color:var(--muted);font-weight:300}
+.sidebar-bio{margin-top:16px;font-size:16px;line-height:1.5}
+.profile-button{display:block;margin-top:18px;padding:6px 12px;border:1px solid var(--hair);border-radius:6px;background:var(--panel);text-align:center;font-size:14px;font-weight:600;box-shadow:0 1px 0 #1f23280a}
+.profile-button:hover{background:var(--bg)}
+.sidebar-meta{margin-top:18px;padding-top:16px;border-top:1px solid var(--hair);font-size:13px;color:var(--muted)}
+.profile-tabs{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--hair);margin:0 0 24px;scrollbar-width:none}
+.profile-tabs a{position:relative;white-space:nowrap;padding:10px 14px 12px;color:var(--muted);font-size:14px}
+.profile-tabs a:hover{color:var(--ink)}
+.profile-tabs .active{color:var(--ink);font-weight:600}
+.profile-tabs .active:after{position:absolute;right:8px;bottom:-1px;left:8px;height:2px;background:#fd8c73;content:""}
+.content-column{min-width:0}
+section{margin-bottom:16px;padding:24px;border:1px solid var(--hair);border-radius:6px;background:var(--panel)}
+.hero{padding:28px}
+.eyebrow{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.hero h2{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.2}
+.hero .en{margin-top:6px;color:var(--muted);font-size:16px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;margin-top:22px;padding-top:20px;border-top:1px solid var(--hair);align-items:start}
+.hero .intro{font-size:15px;line-height:1.75}.hero .intro strong{font-weight:650}
+.hero-meta{font-size:13px;color:var(--muted);line-height:1.9}.hero-meta b{color:var(--ink);font-weight:600}
+.section-head{display:flex;align-items:baseline;gap:10px;margin-bottom:18px}
+.section-head .no{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.section-head h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.section-head .sub{margin-left:auto;color:var(--muted);font-size:12px}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+.about-grid>span{display:none}
+.about-grid .lead{font-size:17px;line-height:1.6;font-weight:550}
+.about-grid .body{color:var(--muted);font-size:14px;line-height:1.75}.about-grid .body p+p{margin-top:12px}
+.capabilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.capability{padding:16px;border:1px solid var(--hair);border-radius:6px;background:var(--bg)}
+.capability .no{color:var(--muted);font-size:12px}
+.capability h3{margin-top:6px;font-size:16px;font-weight:600;line-height:1.35}
+.capability h3 span{display:block;margin-top:3px;color:var(--muted);font-size:11px;font-weight:400;letter-spacing:.04em}
+.capability p{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.7}
+.feature{border-top:3px solid var(--green)}
+.feature-name{margin-top:8px;font-size:clamp(30px,5vw,44px);font-weight:650;letter-spacing:-.04em;line-height:1.1}
+.feature-slogan{margin-top:5px;font-size:17px;font-weight:550}
+.feature-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid var(--hair);align-items:center}
+.feature-grid p{color:var(--muted);font-size:14px;line-height:1.75}
+.feature-grid p strong{color:var(--ink);font-weight:600}
+.feature-link{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--hair);border-radius:6px;background:var(--panel);padding:7px 12px;color:var(--blue);font-size:14px;font-weight:600;white-space:nowrap}
+.feature-link:hover{background:var(--bg)}
+.links{border-top:1px solid var(--hair)}
+.link-row{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:16px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--hair)}
+.link-row .no{display:none}
+.link-row .title{display:block;color:var(--blue);font-size:15px;font-weight:600;line-height:1.4}
+.link-row:hover .title{text-decoration:underline}
+.link-row .desc{display:block;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.5}
+.link-row .meta{color:var(--muted);font-size:11px;text-transform:uppercase}
+.link-row .arrow{color:var(--muted);font-size:17px;text-align:right}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:start}
+.contact-grid>span{display:none}
+.contact-copy .lead{font-size:17px;line-height:1.5;font-weight:550}
+.contact-copy p{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.75}
+.wechat-card{background:#fff;color:#1f2328;border:1px solid var(--hair);border-radius:6px;padding:14px;width:220px;text-align:center}
 .wechat-card a{display:block}
 .wechat-card img{display:block;width:100%;height:auto;background:#fff}
-.wechat-card .name{margin-top:20px;font-size:17px;font-weight:650;letter-spacing:-.01em}
-.wechat-card .hint{margin-top:4px;font-size:14px;color:#666}
-footer{padding-top:32px;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;font-size:14px;color:var(--muted)}
-footer a:hover{color:var(--ink)}
-@media(max-width:720px){
-.wrap{padding-left:20px;padding-right:20px}nav a{display:none}
-.hero{padding:28px 0 48px}.eyebrow{margin-bottom:16px}.eyebrow span:last-child{display:none}
-.hero h1{font-size:clamp(46px,13.5vw,64px)}
-.hero-grid{grid-template-columns:1fr;gap:30px;margin-top:44px}
-section{padding:60px 0}
-.section-head{grid-template-columns:40px minmax(0,1fr);gap:14px;margin-bottom:36px}
-.about-grid{grid-template-columns:1fr;gap:24px}.about-grid>span{display:none}
-.capability{grid-template-columns:40px minmax(0,1fr);gap:14px;padding:28px 0}.capability p{grid-column:2}
-.feature{margin-top:60px;padding:64px 20px}
-.feature-grid{grid-template-columns:1fr;gap:32px;margin-top:42px}.feature-link{justify-self:start}
-.link-row{grid-template-columns:40px minmax(0,1fr) 24px;gap:14px;padding:24px 0}.link-row .meta{display:none}
-.contact-grid{grid-template-columns:1fr;gap:32px}.contact-grid>span{display:none}.wechat-card{width:min(320px,100%)}
+.wechat-card .name{margin-top:10px;font-size:14px;font-weight:600}
+.wechat-card .hint{margin-top:2px;font-size:12px;color:#59636e}
+footer{padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:12px;color:var(--muted)}
+footer a:hover{color:var(--blue)}
+@media(max-width:800px){
+.header-inner{padding-left:20px;padding-right:20px}
+.wrap{padding:24px 20px calc(40px + env(safe-area-inset-bottom))}
+.profile-layout{grid-template-columns:1fr;gap:24px}
+.profile-sidebar{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:16px;align-items:center;padding:0}
+.avatar{grid-row:span 3;width:76px;font-size:28px}
+.profile-sidebar h1{margin:0;font-size:21px}
+.handle{font-size:16px}
+.sidebar-bio{grid-column:1/-1;margin-top:14px}
+.profile-button{grid-column:1/-1;margin-top:12px}
+.sidebar-meta{grid-column:1/-1;margin-top:12px;padding-top:10px}
+.profile-tabs{margin-bottom:16px}
+}
+@media(max-width:560px){
+.wrap{padding-left:14px;padding-right:14px}
+section,.hero{padding:18px}
+.eyebrow span:last-child{display:none}
+.hero-grid{grid-template-columns:1fr;gap:12px;margin-top:16px;padding-top:14px}
+.capabilities{grid-template-columns:1fr}
+.feature-grid{grid-template-columns:1fr;gap:14px}
+.feature-link{justify-self:start}
+.link-row{grid-template-columns:minmax(0,1fr) 20px;gap:8px;padding:12px 2px}
+.link-row .meta{display:none}
+.contact-grid{grid-template-columns:1fr;gap:18px}
+.wechat-card{width:min(220px,100%)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<a class="brand" href="/">BW <span>· Bruce</span></a>
-<nav aria-label="页面导航"><a href="#about">关于</a><a href="#capabilities">能力</a><a href="#metrabrief">Metrabrief</a><a href="#links">链接</a><a href="#contact">联系</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色 / 浅色外观">外观</button></nav>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">BW</span><span>ibrucewu</span></a>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色 / 浅色外观">切换外观</button>
+</div>
 </header>
-<main>
+<div class="wrap">
+<main class="profile-layout">
+<aside class="profile-sidebar" aria-label="个人资料">
+<div class="avatar" aria-hidden="true">BW</div>
+<h1>BW (Bruce)</h1>
+<p class="handle">@ibrucewu</p>
+<p class="sidebar-bio">产品与 UI/UX 设计师。用 AI 将想法转化为真实产品。</p>
+<a class="profile-button" href="#contact">联系我</a>
+<p class="sidebar-meta">交易体验 · 设计系统 · AI 产品</p>
+</aside>
+<div class="content-column">
+<nav class="profile-tabs" aria-label="页面导航"><a class="active" href="#about">概览</a><a href="#capabilities">能力</a><a href="#metrabrief">产品</a><a href="#links">书与链接</a><a href="#contact">联系</a></nav>
 <div class="hero">
 <div class="eyebrow"><span>BW · Bruce</span><span>Product / Design / AI</span></div>
-<h1>用 AI 将想法转化为真实产品</h1>
+<h2>用 AI 将想法转化为真实产品</h2>
 <p class="en">From Ideas to Real Products with AI</p>
 <div class="hero-grid">
 <p class="intro">我是 <strong>BW</strong>，产品与 UI/UX 设计师。现在，我把设计经验与 AI 协作结合起来，独立完成从产品定义、界面设计、开发实现到运营增长的完整闭环。</p>
@@ -171,6 +214,7 @@ section{padding:60px 0}
 <div class="wechat-card"><a href="https://u.wechat.com/MFZMcT5ILRryuKVaVBr_KMM?s=2" aria-label="微信添加 BW 为朋友"><img src="data:image/png;base64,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" alt="BW 微信二维码" width="680" height="680" loading="lazy"></a><p class="name">BW · 微信</p><p class="hint">扫二维码，添加我为朋友</p></div>
 </div>
 </section>
+</div>
 </main>
 <footer><span>© <span id="year">2026</span> BW (Bruce)</span><span>用 AI 将想法转化为真实产品</span></footer>
 </div>
